@@ -1,0 +1,26 @@
+{
+  "name": "website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static website with Tailwind CSS CLI and Preline",
+  "scripts": {
+    "copy:preline": "node scripts/copy-preline.js",
+    "postinstall": "npm run copy:preline",
+    "dev:css": "tailwindcss -i ./assets/css/input.css -o ./assets/css/output.css --watch",
+    "dev:server": "browser-sync start --server --files \"*.html\" \"pages/*.html\" \"assets/css/output.css\" \"assets/js/*.js\" --no-notify --no-open",
+    "dev": "npm run copy:preline && concurrently -k -n css,server -c cyan,green \"npm:dev:css\" \"npm:dev:server\"",
+    "build": "npm run copy:preline && tailwindcss -i ./assets/css/input.css -o ./assets/css/output.css --minify"
+  },
+  "devDependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^5.3.1",
+    "@fontsource-variable/sora": "^5.3.1",
+    "@tailwindcss/cli": "^4.3.5",
+    "aos": "^2.3.4",
+    "browser-sync": "^3.0.4",
+    "concurrently": "^10.1.0",
+    "preline": "^5.1.0",
+    "swiper": "^14.5.0",
+    "tailwindcss": "^4.3.5"
+  }
+}

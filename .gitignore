@@ -1,0 +1,10 @@
+node_modules/
+.DS_Store
+*.log
+.env
+.env.*
+.vscode/
+.idea/
+
+# Note: assets/css/output.css and assets/js/preline.js are NOT ignored,
+# so you can deploy the repo as-is. Run `npm run build` before deploying.
